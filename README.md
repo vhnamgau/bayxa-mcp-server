@@ -206,7 +206,7 @@ Screenshots are returned as **image content** so the agent can see them directly
 ## Local development
 
 ```bash
-git clone https://github.com/bayxa/bayxa-mcp-server.git
+git clone https://github.com/vhnamgau/bayxa-mcp-server.git
 cd bayxa-mcp-server
 npm install
 npm run build
@@ -221,7 +221,7 @@ npx @modelcontextprotocol/inspector node build/index.js
 
 ### Add a fifth API
 
-Open [`src/index.ts`](src/index.ts) and append one object to the `TOOLS` array:
+Open [`src/index.ts`](https://github.com/vhnamgau/bayxa-mcp-server/blob/main/src/index.ts) and append one object to the `TOOLS` array:
 
 ```ts
 {
