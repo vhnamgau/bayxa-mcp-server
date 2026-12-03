@@ -31,7 +31,7 @@ import { z } from "zod";
 // ---------------------------------------------------------------------------
 
 const SERVER_NAME = "bayxa-mcp-server";
-const SERVER_VERSION = "1.0.1";
+const SERVER_VERSION = "1.0.2";
 
 /** API.market unified base. API.market publishes web-screenshot as `/shot`. */
 const APIMARKET_BASE_URL = (
