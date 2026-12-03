@@ -1,0 +1,35 @@
+# Smithery configuration for bayxa-mcp-server
+# Docs: https://smithery.ai/docs
+#
+# The server is a stdio MCP server published on npm. Smithery injects the
+# user-provided config values as environment variables when launching it.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - bayxaApiKey
+    properties:
+      bayxaApiKey:
+        type: string
+        title: Bayxa API Key
+        description: >-
+          API key from https://api.market/store/bayxa. When bayxaProvider is
+          "rapidapi", use your RapidAPI key instead. A free tier is available.
+      bayxaProvider:
+        type: string
+        title: API Provider
+        description: Marketplace that issued the API key.
+        enum:
+          - apimarket
+          - rapidapi
+        default: apimarket
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "bayxa-mcp-server"],
+      env: {
+        BAYXA_API_KEY: config.bayxaApiKey,
+        BAYXA_PROVIDER: config.bayxaProvider ?? "apimarket"
+      }
+    })

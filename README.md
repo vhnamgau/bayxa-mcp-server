@@ -1,5 +1,9 @@
 # Bayxa MCP Server
 
+[![npm version](https://img.shields.io/npm/v/bayxa-mcp-server.svg)](https://www.npmjs.com/package/bayxa-mcp-server)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
+
 > Give any AI agent clean web pages, AI-readiness audits, live search and screenshots — in one `npx` command.
 
 `bayxa-mcp-server` is a [Model Context Protocol](https://modelcontextprotocol.io) server that wraps the four **Bayxa AI APIs** as first-class tools for Claude Desktop, Cursor, Cline, Roo Code and any other MCP-compatible client.
@@ -8,6 +12,24 @@ It runs locally over **stdio**, talks to the Bayxa APIs through **API.market** (
 
 ```bash
 npx -y bayxa-mcp-server
+```
+
+Add it to any MCP client with a single free API key from
+[`api.market/store/bayxa`](https://api.market/store/bayxa):
+
+```json
+{
+  "mcpServers": {
+    "bayxa": {
+      "command": "npx",
+      "args": ["-y", "bayxa-mcp-server"],
+      "env": {
+        "BAYXA_API_KEY": "your-api-market-key",
+        "BAYXA_PROVIDER": "apimarket"
+      }
+    }
+  }
+}
 ```
 
 ---

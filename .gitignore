@@ -21,3 +21,6 @@ npm-debug.log*
 
 # Package artifacts
 *.tgz
+
+# Local marketing drafts (kept out of the main repo and npm)
+marketing/

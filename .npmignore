@@ -1,0 +1,22 @@
+# Never publish local drafts, sources, or development config to npm.
+# (package.json "files" already limits the tarball; this is defense in depth.)
+marketing/
+src/
+.github/
+node_modules/
+tsconfig.json
+package-lock.json
+*.tgz
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs and editor noise
+*.log
+npm-debug.log*
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo
