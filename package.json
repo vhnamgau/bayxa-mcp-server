@@ -1,0 +1,56 @@
+{
+  "name": "bayxa-mcp-server",
+  "version": "1.0.0",
+  "description": "Model Context Protocol (MCP) server for the Bayxa AI APIs: Web Reader, AI Readiness Auditor, AI Web Search and Web Screenshot & PDF Generator.",
+  "type": "module",
+  "bin": {
+    "bayxa-mcp-server": "build/index.js"
+  },
+  "files": [
+    "build",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x build/index.js",
+    "start": "node build/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "bayxa",
+    "web-reader",
+    "web-scraping",
+    "ai-auditor",
+    "llms-txt",
+    "web-search",
+    "screenshot",
+    "pdf",
+    "api-market",
+    "rapidapi",
+    "llm",
+    "ai-agent"
+  ],
+  "author": "Bayxa",
+  "license": "MIT",
+  "homepage": "https://api.market/store/bayxa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bayxa/bayxa-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bayxa/bayxa-mcp-server/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "typescript": "^5.7.2"
+  }
+}

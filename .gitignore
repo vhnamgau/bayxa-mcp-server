@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+build/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor / OS noise
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo
+
+# Package artifacts
+*.tgz
