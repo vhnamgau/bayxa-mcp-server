@@ -1,8 +1,8 @@
 {
   "name": "bayxa-mcp-server",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "mcpName": "io.github.vhnamgau/bayxa-mcp-server",
-  "description": "Model Context Protocol (MCP) server for the Bayxa AI APIs: Web Reader, AI Readiness Auditor, AI Web Search and Web Screenshot & PDF Generator.",
+  "description": "Model Context Protocol (MCP) server for the Bayxa AI APIs: Web Reader, AI Readiness Auditor, AI Web Search, Web Screenshot & PDF Generator, and Document Parser.",
   "type": "module",
   "bin": {
     "bayxa-mcp-server": "build/index.js"
@@ -31,6 +31,8 @@
     "web-search",
     "screenshot",
     "pdf",
+    "doc-parser",
+    "document-parsing",
     "api-market",
     "rapidapi",
     "llm",

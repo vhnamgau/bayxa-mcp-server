@@ -2,15 +2,16 @@
 /**
  * Bayxa MCP Server
  * -----------------
- * Exposes the four Bayxa AI APIs as Model Context Protocol (MCP) tools:
+ * Exposes the five Bayxa AI APIs as Model Context Protocol (MCP) tools:
  *
  *   1. bayxa_web_reader   -> Web Reader (Markdown/HTML/text extraction + LLM extract)
  *   2. bayxa_ai_auditor   -> AI Readiness & llms.txt Auditor
  *   3. bayxa_web_search   -> AI Web Search (web + news, optional RAG grounding)
  *   4. bayxa_screenshot   -> Web Screenshot & PDF Generator
+ *   5. bayxa_doc_parser   -> Document Parser (PDF/DOCX/... -> Markdown/JSON + LLM extract)
  *
  * The server is intentionally config-driven: every tool is one entry in the
- * `TOOLS` array below. Adding a fifth API only requires appending one object.
+ * `TOOLS` array below. Adding a sixth API only requires appending one object.
  *
  * Transport : stdio (usable from Claude Desktop, Cursor, Cline, Roo Code, ...)
  * Auth      : BAYXA_API_KEY is sent as `x-api-market-key` (API.market) or as
@@ -31,7 +32,7 @@ import { z } from "zod";
 // ---------------------------------------------------------------------------
 
 const SERVER_NAME = "bayxa-mcp-server";
-const SERVER_VERSION = "1.0.2";
+const SERVER_VERSION = "1.1.0";
 
 /** API.market unified base. API.market publishes web-screenshot as `/shot`. */
 const APIMARKET_BASE_URL = (
@@ -721,6 +722,87 @@ const TOOLS: ToolDefinition[] = [
       };
     },
     formatResult: formatScreenshotResult,
+  },
+
+  // -------------------------------------------------------------------------
+  // 5. Document Parser
+  // -------------------------------------------------------------------------
+  {
+    name: "bayxa_doc_parser",
+    title: "Bayxa Document Parser",
+    description:
+      "Parse a document (PDF, DOCX, PPTX, XLSX, HTML, PNG, JPG, WEBP) from an absolute URL into " +
+      "clean, LLM-ready content. Returns Markdown by default, or Docling document JSON. Two " +
+      "modes: 'fast' runs Docling on CPU only; 'vlm' additionally calls a local qwen2.5vl model " +
+      "for schema extraction or chart descriptions (auto-upgraded when extract_schema is set or " +
+      "describe_charts is true). Use this when the source you need is a document file rather " +
+      "than a webpage. Documents are capped at 20 MB (30 pages in fast mode, 5 in vlm mode).",
+    inputSchema: {
+      url: z
+        .string()
+        .url()
+        .describe("Absolute http(s) URL of a downloadable document to parse."),
+      mode: z
+        .enum(["fast", "vlm"])
+        .optional()
+        .describe(
+          "'fast' (default) = Docling on CPU only; 'vlm' also uses the qwen2.5vl model. Auto-upgraded to 'vlm' when extract_schema is set or options.describe_charts is true."
+        ),
+      output_format: z
+        .enum(["markdown", "json"])
+        .optional()
+        .describe("'markdown' (default) returns cleaned Markdown; 'json' returns Docling document JSON."),
+      extract_schema: z
+        .record(z.unknown())
+        .optional()
+        .describe(
+          "JSON Schema (object of field -> JSON type, or a full schema) describing structured data to extract with the VLM. A non-empty value forces mode='vlm' and returns data in content.structured_data."
+        ),
+      options: z
+        .object({
+          ocr_lang: z
+            .array(z.string())
+            .optional()
+            .describe(
+              "OCR languages for scanned docs/images (e.g. ['en','vi']). RapidOCR handles en/zh; other languages use EasyOCR. Omit for text PDFs."
+            ),
+          describe_charts: z
+            .boolean()
+            .optional()
+            .describe("Describe charts, figures and diagrams with the VLM (forces mode='vlm')."),
+          max_pages: z
+            .number()
+            .int()
+            .min(1)
+            .max(50)
+            .optional()
+            .describe(
+              "Maximum pages to process (1-50); additionally capped to 30 (fast) / 5 (vlm)."
+            ),
+        })
+        .optional()
+        .describe("Optional conversion knobs (OCR language, chart descriptions, page cap)."),
+    },
+    validate: (args) => {
+      if (typeof args.url !== "string" || args.url.length === 0) {
+        return "`url` is required and must be the document's absolute http(s) URL.";
+      }
+      return null;
+    },
+    resolve: (args) => ({
+      apiMarketPath: "/doc-parser/v1/parse",
+      rapidapiPath: "/doc-parser/v1/parse",
+      body: compact({
+        url: args.url,
+        mode: args.mode,
+        output_format: args.output_format,
+        extract_schema: args.extract_schema,
+        options:
+          args.options && typeof args.options === "object"
+            ? compact(args.options as Record<string, unknown>)
+            : undefined,
+      }),
+    }),
   },
 ];
 
